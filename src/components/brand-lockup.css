@@ -1,0 +1,30 @@
+.pm-brand .purlmere-signature,
+.ed-brand .purlmere-signature,
+.ed-brand .purlmere-initial {
+  color: #fff6ea;
+}
+.purlmere-signature {
+  display: block;
+  width: 150px;
+  height: auto;
+  flex: none;
+}
+.ed-brand .purlmere-signature {
+  width: 124px;
+}
+.purlmere-initial {
+  display: none;
+}
+@media (max-width: 700px) {
+  .pm-brand .purlmere-signature {
+    width: 118px;
+  }
+  .ed-brand .purlmere-signature {
+    display: none;
+  }
+  .ed-brand .purlmere-initial {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+}

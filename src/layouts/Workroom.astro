@@ -1,0 +1,24 @@
+---
+import '@fontsource/spectral/latin-400.css';
+import '@fontsource/spectral/latin-400-italic.css';
+import '@fontsource/spectral/latin-500.css';
+import '../styles/brand.css';
+import '../styles/studio.css';
+import '../styles/workroom.css';
+const {
+  title,
+  description = 'Design a stitch chart in Purlmere Studio, explore yarn shades, and preview your motif on a sweater’s neckline, shoulders, and cuffs.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#59131d" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/purlmere.svg?v=stitch" type="image/svg+xml" sizes="any" />
+    <title>{title}</title>
+  </head>
+  <body><slot /></body>
+</html>

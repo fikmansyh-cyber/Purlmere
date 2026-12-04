@@ -1,0 +1,204 @@
+---
+import { makeSpecimenProject } from '../lib/specimen';
+import { activeDraftKey } from '../lib/files';
+import PatternShelf from './PatternShelf';
+import ResumeDraft from './ResumeDraft';
+import SpecimenViewer from './SpecimenViewer';
+
+const study = makeSpecimenProject();
+---
+<main id="home-work" class="home-work">
+  <script define:vars={{ activeDraftKey }}>
+    // Make room before the local design thumbnail loads on a return visit.
+    try {
+      if (localStorage.getItem(activeDraftKey)) document.documentElement.classList.add('has-local-design');
+    } catch { /* Browser storage is optional. */ }
+  </script>
+  <ResumeDraft client:load />
+  <section class="study-spread" aria-labelledby="study-title">
+    <header class="study-heading">
+      <p class="study-context">Purlmere Studio <span>Sweater study</span></p>
+      <h1 id="study-title">Selbu <em>rose</em></h1>
+    </header>
+    <div class="study-plate">
+      <SpecimenViewer client:load />
+    </div>
+    <div class="study-notes">
+      <p class="study-description">
+        On this Norwegian sweater, each row of eight-petal roses shifts by half a repeat.
+        Two shades of wool carry the motif across the body and sleeves.
+      </p>
+      <dl class="study-key">
+        <div>
+          <dt>One repeat</dt>
+          <dd>{study.width} stitches × {study.height} rows</dd>
+        </div>
+        <div>
+          <dt>Chart yarns</dt>
+          <dd class="study-yarns">
+            {study.yarns.map(yarn => <span><i style={{backgroundColor: yarn.color}}></i>{yarn.name}</span>)}
+          </dd>
+        </div>
+      </dl>
+      <div class="study-links">
+        <a class="study-edit" href="/swatch/?sample=selburose&view=chart">Edit this chart</a>
+        <a class="study-fit" href="/swatch/?sample=selburose&view=sweater">Open sweater fitting</a>
+      </div>
+    </div>
+  </section>
+  <PatternShelf />
+</main>
+
+<style>
+  .home-work {
+    --work-gutter: clamp(20px, 4.5vw, 80px);
+    max-width: 1472px;
+    margin-inline: auto;
+    padding: 0 var(--work-gutter) clamp(40px, 5vw, 80px);
+  }
+  .study-spread {
+    display: grid;
+    grid-template-areas: 'heading plate' 'notes plate';
+    grid-template-columns: minmax(0, 0.81fr) minmax(0, 1.19fr);
+    column-gap: clamp(32px, 5.4vw, 100px);
+    row-gap: clamp(16px, 2vw, 27px);
+    padding-block: clamp(34px, 4.15vw, 70px) clamp(35px, 4.2vw, 66px);
+  }
+  .study-heading {
+    grid-area: heading;
+    align-self: end;
+    min-width: 0;
+  }
+  .study-context {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 clamp(19px, 2.3vw, 34px);
+    color: var(--brand-wine);
+    font: 600 .78rem/1.4 Outfit, sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .study-context span {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--brand-muted);
+    font: italic 400 1rem/1.3 Spectral, Georgia, serif;
+    letter-spacing: -.025em;
+    text-transform: none;
+  }
+  .study-context span::before {
+    content: '';
+    width: clamp(18px, 2.5vw, 38px);
+    height: 1px;
+    background: var(--brand-control);
+  }
+  .study-heading h1 {
+    margin: 0;
+    color: var(--brand-wine);
+    font: 400 clamp(5rem, 7.7vw, 8rem)/.86 Spectral, Georgia, serif;
+    letter-spacing: -.073em;
+  }
+  .study-heading h1 em {
+    font-weight: 400;
+    letter-spacing: -.085em;
+  }
+  .study-plate {
+    grid-area: plate;
+    align-self: center;
+    min-width: 0;
+  }
+  .study-notes {
+    grid-area: notes;
+    align-self: start;
+    min-width: 0;
+  }
+  .study-description {
+    max-width: 35ch;
+    margin: 0;
+    color: var(--brand-ink);
+    font: 400 clamp(1.02rem, 1.38vw, 1.27rem)/1.46 Outfit, 'Segoe UI', sans-serif;
+    text-wrap: pretty;
+  }
+  .study-key {
+    display: grid;
+    gap: 8px;
+    margin: clamp(18px, 2.2vw, 32px) 0 0;
+    padding: 13px 0 0;
+    border-top: 1px solid var(--brand-rule);
+  }
+  .study-key > div {
+    display: grid;
+    grid-template-columns: 5.15rem 1fr;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .study-key dt,
+  .study-key dd {
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  .study-key dt { color: var(--brand-muted); }
+  .study-key dd { color: var(--brand-ink); font-variant-numeric: tabular-nums; }
+  .study-yarns, .study-yarns span { display: flex; align-items: center; }
+  .study-yarns { flex-wrap: wrap; gap: 3px 13px; }
+  .study-yarns span { gap: 6px; white-space: nowrap; }
+  .study-yarns i {
+    width: 13px;
+    height: 13px;
+    border: 1px solid rgb(37 29 30 / 25%);
+    border-radius: 50%;
+  }
+  .study-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 20px;
+    margin-top: clamp(18px, 2.45vw, 33px);
+  }
+  .study-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font: 500 .95rem/1.25 Outfit, sans-serif;
+  }
+  .study-edit {
+    padding: 9px 21px;
+    border-radius: 3px;
+    background: var(--brand-red);
+    color: var(--brand-surface);
+    text-decoration: none;
+  }
+  .study-edit:hover { background: var(--brand-red-hover); }
+  .study-fit {
+    color: var(--brand-red);
+    text-underline-offset: .24em;
+    text-decoration-thickness: 1px;
+  }
+  .study-fit:hover { color: var(--brand-red-hover); text-decoration-thickness: 2px; }
+  @media (min-width: 701px) {
+    .study-heading h1 em { display: block; padding-left: .54em; }
+  }
+  @media (min-width: 701px) and (max-width: 880px) {
+    .study-spread { column-gap: 25px; grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr); }
+    .study-key > div { grid-template-columns: 4.65rem 1fr; }
+    .study-links { column-gap: 13px; }
+    .study-edit { padding-inline: 15px; }
+  }
+  @media (max-width: 700px) {
+    .study-spread {
+      grid-template-areas: 'heading' 'plate' 'notes';
+      grid-template-columns: minmax(0,1fr);
+      row-gap: 20px;
+      padding-block: 26px 32px;
+    }
+    .study-context { margin-bottom: 16px; }
+    .study-heading h1 { font-size: clamp(3.5rem, 13.3vw, 5.4rem); line-height: .98; }
+    .study-key { max-width: 35rem; margin-top: 16px; }
+    .study-links { margin-top: 17px; }
+    .study-description { max-width: 47ch; }
+  }
+</style>

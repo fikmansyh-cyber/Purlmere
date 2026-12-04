@@ -1,0 +1,17 @@
+---
+import Workroom from '../layouts/Workroom.astro';
+import SiteHeader from '../components/SiteHeader';
+import StudioHome from '../components/StudioHome.astro';
+---
+<Workroom title="Purlmere — See it in wool">
+  <script is:inline>
+    // Keep earlier links to designs on the home route usable.
+    const query = new URLSearchParams(location.search);
+    if (query.has('sample') || query.has('view') || query.has('panel') || query.has('new') || query.has('draft')) {
+      location.replace('/swatch/' + location.search + location.hash);
+    }
+  </script>
+  <a class="skip-link" href="#home-work">Skip to workroom</a>
+  <SiteHeader client:load />
+  <StudioHome />
+</Workroom>

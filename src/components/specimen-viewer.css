@@ -1,0 +1,270 @@
+.specimen-viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  color: var(--brand-ink);
+}
+.specimen-viewer figure {
+  grid-row: 1;
+  margin: 0;
+  min-width: 0;
+}
+.specimen-plate {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  aspect-ratio: 1.58;
+  overflow: hidden;
+  background: var(--brand-canvas);
+}
+.specimen-photograph {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.specimen-plate-garment .specimen-photograph {
+  object-fit: contain;
+}
+.specimen-comparison,
+.specimen-overlay,
+.specimen-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.specimen-overlay {
+  display: block;
+  clip-path: inset(0 0 0 var(--photo-coverage));
+  pointer-events: none;
+}
+.specimen-divider,
+.specimen-grip {
+  position: absolute;
+  pointer-events: none;
+}
+.specimen-divider {
+  left: var(--photo-coverage);
+  inset-block: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--brand-paper);
+  box-shadow: 0 0 0 1px var(--brand-ink);
+}
+.specimen-grip {
+  display: grid;
+  place-items: center;
+  left: clamp(18px, var(--photo-coverage), calc(100% - 18px));
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: var(--brand-ink);
+  border: 1px solid var(--brand-ink);
+  background: var(--brand-paper);
+}
+.specimen-comparison:has(input:focus-visible) .specimen-grip {
+  outline: 2px solid white;
+  box-shadow: 0 0 0 5px var(--brand-focus);
+}
+.specimen-range {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.specimen-range::-webkit-slider-runnable-track {
+  height: 100%;
+}
+.specimen-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+.specimen-range::-moz-range-track {
+  height: 100%;
+}
+.specimen-range::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+}
+.specimen-plate-chart {
+  background-color: var(--brand-paper);
+  background-image:
+    linear-gradient(to right, #b1a5a326 1px, transparent 1px),
+    linear-gradient(to bottom, #b1a5a326 1px, transparent 1px);
+  background-size: 10px 10px;
+  border: 1px solid var(--brand-rule);
+}
+.specimen-repeat {
+  position: absolute;
+  inset-block: 8% 12%;
+  aspect-ratio: 1;
+}
+.specimen-tiled {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.specimen-viewer figcaption:has(.specimen-tile-toggle) { align-items: center; }
+.specimen-tile-toggle {
+  min-height: 36px;
+  padding: .3rem .75rem;
+  background: var(--brand-paper);
+  color: var(--brand-wine);
+  border: 1px solid var(--brand-control);
+  border-radius: 3px;
+  font: 500 .875rem/1.3 Outfit, sans-serif;
+}
+.specimen-tile-toggle:hover,
+.specimen-tile-toggle[aria-pressed="true"] {
+  background: var(--brand-tint);
+  border-color: var(--brand-red);
+}
+@media (pointer: coarse) {
+  .specimen-tile-toggle { min-height: 44px; }
+}
+.specimen-repeat > svg,
+.specimen-contact > :is(svg, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.specimen-repeat > svg {
+  outline: 1px solid var(--brand-ink);
+}
+.specimen-stitches,
+.specimen-rows {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  font:
+    11px/1 ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--brand-muted);
+}
+.specimen-stitches {
+  inset: calc(100% + 5px) 0 auto;
+}
+.specimen-rows {
+  flex-direction: column;
+  inset: 0 calc(100% + 6px) 0 auto;
+  text-align: right;
+}
+.specimen-viewer figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 8px 0 0;
+  color: var(--brand-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.specimen-viewer figcaption a {
+  color: inherit;
+  text-decoration-color: var(--brand-control);
+  text-underline-offset: 3px;
+}
+.specimen-viewer figcaption a:hover {
+  color: var(--brand-red);
+}
+.specimen-view-controls {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(8px, 2.2vw, 28px);
+  margin-top: 11px;
+  border-block-end: 1px solid var(--brand-rule);
+}
+.specimen-view-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 44px;
+  margin: 0 0 -1px;
+  padding: 4px 1px 7px;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--brand-muted);
+  font:
+    500 14px/1.2 Outfit,
+    'Segoe UI',
+    sans-serif;
+  white-space: nowrap;
+}
+.specimen-view-controls button[aria-selected='true'] {
+  border-color: var(--brand-red);
+  color: var(--brand-red);
+}
+.specimen-view-controls button:hover {
+  color: var(--brand-wine);
+}
+.specimen-view-controls button:focus-visible {
+  outline-offset: 2px;
+}
+.specimen-contact {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--brand-rule);
+  overflow: hidden;
+  background: var(--brand-canvas);
+}
+.specimen-contact img {
+  object-fit: cover;
+}
+@media (701px <= width <= 1050px) {
+  .specimen-plate {
+    aspect-ratio: 1.28;
+  }
+}
+@media (max-width: 600px) {
+  .specimen-plate {
+    aspect-ratio: 1.4;
+  }
+  .specimen-view-controls {
+    margin-top: 7px;
+  }
+  .specimen-contact {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 355px) {
+  .specimen-view-controls {
+    gap: 10px;
+  }
+  .specimen-view-controls button {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (scripting: none) {
+  .specimen-view-controls,
+  .specimen-range,
+  .specimen-grip,
+  .specimen-instruction {
+    display: none;
+  }
+}

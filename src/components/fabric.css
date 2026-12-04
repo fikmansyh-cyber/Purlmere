@@ -1,0 +1,912 @@
+.fabric-pane {
+  min-width: 0;
+  color: var(--brand-ink);
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.fabric-heading,
+.fabric-footer,
+.fabric-tools,
+.fabric-view-tools,
+.fabric-switch,
+.garment-sides {
+  display: flex;
+  align-items: center;
+}
+.fabric-heading {
+  min-height: 54px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 19px;
+}
+.fabric-heading h2 {
+  margin: 0;
+  font:
+    520 1.45rem/1.18 Outfit,
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.fabric-switch {
+  gap: 2px;
+  border: 1px solid var(--brand-rule);
+  background: var(--brand-paper);
+  border-radius: 5px;
+  padding: 2px;
+}
+.fabric-switch button,
+.garment-sides button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 29px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font:
+    510 0.87rem/1.2 Outfit,
+    'Segoe UI',
+    sans-serif;
+  background: transparent;
+  color: var(--brand-muted);
+  cursor: pointer;
+}
+.fabric-switch button[aria-pressed='true'],
+.garment-sides button[aria-pressed='true'] {
+  background: var(--brand-red);
+  color: var(--brand-surface);
+  border-color: var(--brand-red);
+  font-weight: 600;
+}
+.fabric-switch button:hover:not([aria-pressed='true']),
+.garment-sides button:hover:not([aria-pressed='true']) {
+  background: var(--brand-tint);
+  color: var(--brand-red-hover);
+}
+.fabric-stage {
+  display: grid;
+  align-items: stretch;
+  min-width: 0;
+  height: var(--preview-height, 330px);
+  box-sizing: border-box;
+  overflow: hidden;
+  border-block: 1px solid var(--brand-rule);
+  background: var(--brand-canvas);
+}
+.fabric-stage-swatch {
+  grid-template-columns: minmax(0, 1fr) clamp(104px, 18%, 146px);
+  column-gap: clamp(10px, 2vw, 32px);
+  padding: 12px clamp(14px, 2vw, 32px);
+  background: var(--brand-canvas);
+}
+.fabric-surface {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.fabric-surface.fabric-zoomed {
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+}
+.fabric-surface:focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: -2px;
+}
+.fabric-surface.fabric-zoomed:active {
+  cursor: grabbing;
+}
+.fabric-image {
+  display: block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.fabric-image-swatch {
+  filter: drop-shadow(0 1px 1px #211e1e38) drop-shadow(0 6px 5px #211e1e22);
+}
+.fabric-specimen {
+  display: block;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  padding: 5px 5px 0;
+  border: 1px solid var(--brand-control);
+  border-radius: 3px;
+  background: var(--brand-surface);
+  color: var(--brand-ink);
+  box-shadow: 0 2px 4px #211e1e18;
+  cursor: pointer;
+  text-align: left;
+}
+.fabric-specimen:hover {
+  border-color: var(--brand-red);
+}
+.fabric-specimen-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.18;
+  background: var(--brand-canvas);
+}
+.fabric-specimen-image .fabric-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fabric-specimen-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fabric-specimen > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 7px 3px;
+  font:
+    italic 0.88rem/1.2 'Spectral',
+    Georgia,
+    serif;
+}
+.garment-headings,
+.fabric-stage-sweater {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fabric-original .garment-headings,
+.fabric-original .fabric-stage-sweater {
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+}
+.garment-headings {
+  border-top: 1px solid var(--brand-rule);
+  background: var(--brand-paper);
+}
+.garment-construction {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 7px 14px;
+  border-top: 1px solid var(--brand-rule);
+}
+.garment-location,
+.garment-echo,
+.garment-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+}
+.garment-location > span:first-child {
+  color: var(--brand-muted);
+}
+.garment-select {
+  position: relative;
+}
+.garment-select select {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 530;
+  color: var(--brand-ink);
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-control);
+  border-radius: 4px;
+  min-height: 32px;
+  padding: 4px 27px 4px 10px;
+}
+.garment-select svg {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+.garment-ribbing select {
+  max-width: 12rem;
+  text-overflow: ellipsis;
+}
+.garment-rib-color {
+  position: absolute;
+  left: 9px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #0003;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.garment-select .garment-rib-color + select {
+  padding-left: 28px;
+}
+.garment-echo {
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+.garment-echo input {
+  margin: 0;
+  accent-color: var(--brand-red);
+  width: 15px;
+  height: 15px;
+}
+.garment-headings > div {
+  min-width: 0;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.garment-headings > div + div,
+.sample-source,
+.garment-repeat {
+  border-left: 1px solid var(--brand-rule);
+}
+.garment-headings h3 {
+  font-size: 0.87rem;
+  font-weight: 600;
+  margin: 0;
+}
+.garment-sides {
+  gap: 2px;
+}
+.garment-sides button {
+  min-height: 25px;
+  padding: 3px 7px;
+  font-size: 0.78rem;
+}
+.fabric-stage-sweater .fabric-surface {
+  overflow: hidden;
+  background: var(--brand-canvas);
+}
+.fabric-stage-sweater .fabric-image-sweater {
+  filter: drop-shadow(0 3px 3px #211e1e22);
+}
+.fabric-stage-sweater .fabric-image {
+  width: auto;
+  height: 100%;
+}
+.sample-photo {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: var(--brand-canvas);
+  cursor: zoom-in;
+}
+.sample-source {
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+}
+.sample-views {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--brand-rule);
+  background: var(--brand-surface);
+  padding: 2px;
+}
+.garment-reference-tabs {
+  flex-wrap: wrap;
+  row-gap: 1px;
+}
+.sample-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stitch-detail-comparison .fabric-surface,
+.sample-photo.sample-detail {
+  background: var(--brand-canvas);
+}
+.stitch-detail-comparison .fabric-image {
+  max-width: 100%;
+  object-fit: contain;
+}
+.sample-enlarge,
+.garment-enlarge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--brand-control);
+  border-radius: 3px;
+  background: var(--brand-surface);
+}
+.garment-enlarge {
+  color: var(--brand-ink);
+  cursor: zoom-in;
+  padding: 0;
+}
+.garment-enlarge:hover {
+  background: var(--brand-tint);
+}
+.sample-photo:focus-visible {
+  outline-offset: -3px;
+}
+.sample-photo:focus-visible .sample-enlarge {
+  color: var(--brand-surface);
+  background: var(--brand-focus);
+  border-color: var(--brand-surface);
+}
+.sample-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--brand-rule);
+  font-size: 0.79rem;
+  color: var(--brand-muted);
+}
+.sample-caption a,
+.sample-lightbox a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand-red);
+  text-underline-offset: 3px;
+}
+.garment-repeat {
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  background: var(--brand-canvas);
+}
+.garment-repeat-fabric {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  padding: clamp(9px, 1.3vw, 19px);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.garment-repeat-fabric.is-gray {
+  filter: grayscale(1);
+}
+.garment-repeat-fabric .fabric-image {
+  max-height: 100%;
+  max-width: 100%;
+  height: 100%;
+  width: auto;
+}
+.garment-repeat figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px 20px;
+  padding: 6px 8px;
+  background: var(--brand-paper);
+  border-top: 1px solid var(--brand-rule);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.garment-repeat figcaption span {
+  display: inline-flex;
+  gap: 5px;
+}
+.garment-repeat figcaption strong {
+  font-weight: 530;
+}
+.garment-study {
+  display: flex;
+  justify-content: flex-end;
+  padding: 3px 11px;
+  border-bottom: 1px solid var(--brand-rule);
+}
+.garment-study button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: var(--brand-red);
+  font: inherit;
+  font-size: 0.79rem;
+  cursor: pointer;
+}
+.garment-study button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.studio-dialog:has(.sample-lightbox),
+.studio-dialog:has(.garment-lightbox) {
+  width: min(820px, calc(100vw - 24px));
+}
+.garment-lightbox {
+  margin: 0;
+}
+.garment-lightbox > div {
+  display: grid;
+  place-items: center;
+  background: var(--brand-canvas);
+  padding: clamp(10px, 2vw, 28px);
+}
+.garment-lightbox .fabric-image {
+  width: 100%;
+  height: auto;
+  max-height: 67dvh;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px #211e1e25);
+}
+.garment-lightbox figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding-top: 8px;
+  font-size: 0.83rem;
+}
+.garment-camera,
+.garment-camera-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.garment-camera-layer,
+.garment-camera .garment-camera-shadow {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+}
+.garment-camera-underlay {
+  position: absolute;
+  background: var(--brand-canvas);
+  pointer-events: none;
+}
+.garment-camera-art[data-gray='true'] .garment-camera-layer { filter: grayscale(1); }
+.garment-camera-pending {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--brand-muted);
+  font-size: .85rem;
+}
+.garment-camera .fabric-retry {
+  position: absolute;
+  inset: auto auto 10px 10px;
+}
+.garment-enlarge.has-detail-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  min-height: 34px;
+  padding-inline: 8px;
+  font: 500 .8125rem/1.2 Outfit, sans-serif;
+}
+.garment-focus-areas {
+  display: flex;
+  align-items: stretch;
+  gap: 2px 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--brand-rule);
+}
+.garment-focus-areas button {
+  min-height: 40px;
+  padding: 3px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--brand-muted);
+  font: 500 .9rem/1.2 Outfit, sans-serif;
+}
+.garment-focus-areas button[aria-pressed='true'] {
+  color: var(--brand-wine);
+  border-bottom-color: currentColor;
+}
+.garment-focus-areas button:hover { color: var(--brand-red); }
+.garment-lightbox .garment-inspect-frame {
+  position: relative;
+  height: clamp(180px, 55dvh, 515px);
+  min-height: 0;
+  padding: 0;
+}
+@media (max-width: 450px) {
+  .garment-focus-areas { gap: 0; }
+  .garment-focus-areas button { flex: 1; padding-inline: 3px; font-size: .8125rem; min-height: 44px; }
+}
+.sample-lightbox {
+  margin: 0;
+}
+.sample-lightbox img {
+  display: block;
+  width: 100%;
+  max-height: 66dvh;
+  object-fit: contain;
+  background: var(--brand-canvas);
+}
+.sample-lightbox figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  font-size: 0.85rem;
+}
+.fabric-retry {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-control);
+  border-radius: 3px;
+  padding: 6px 10px;
+}
+.garment-placement {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 17px;
+  background: var(--brand-paper);
+}
+.fabric-note {
+  padding: 8px 15px;
+  margin: 0;
+  font-size: 0.85rem;
+  background: var(--brand-paper);
+}
+.fabric-empty {
+  position: absolute;
+  align-self: center;
+  color: var(--brand-muted);
+  font-size: 0.93rem;
+}
+.fabric-stage.fabric-inspecting {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  padding: 0;
+}
+.stitch-inspector,
+.stitch-scroll {
+  position: absolute;
+  inset: 0;
+}
+.stitch-scroll {
+  display: grid;
+  grid-template: 100% / 100%;
+  align-items: safe center;
+  justify-items: safe center;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+.stitch-scroll:active {
+  cursor: grabbing;
+}
+.stitch-sheet {
+  position: relative;
+}
+.stitch-sheet canvas {
+  position: absolute;
+}
+.stitch-inspector .fabric-retry {
+  position: absolute;
+  inset: 40% auto auto 40%;
+}
+.fabric-tools .fabric-actual {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.fabric-footer {
+  min-height: 41px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 12px 4px 17px;
+}
+.fabric-measure {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    410 0.82rem/1.18 Outfit,
+    'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-muted);
+}
+.fabric-measure i {
+  width: 1px;
+  height: 10px;
+  background: var(--brand-rule);
+}
+.fabric-tools,
+.fabric-view-tools {
+  gap: 2px;
+}
+.fabric-tools button {
+  height: 29px;
+  width: 29px;
+  border: none;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  color: var(--brand-ink);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.fabric-tools button:hover:not(:disabled) {
+  background: var(--brand-tint);
+  color: var(--brand-red-hover);
+}
+.fabric-tools button[aria-pressed='true'],
+.fabric-tools button[aria-expanded='true'] {
+  color: var(--brand-red);
+  background: var(--brand-tint);
+  box-shadow: inset 0 0 0 1px var(--brand-red);
+}
+.fabric-tools button:disabled {
+  color: var(--brand-muted);
+  cursor: default;
+  background: transparent;
+}
+.fabric-tool-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--brand-rule);
+  margin: 0 4px;
+}
+.fabric-zoom-label {
+  font-size: 0.8rem;
+  min-width: 31px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.fabric-gray span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, currentColor 0 50%, transparent 50%);
+}
+.fabric-tools .fabric-compare {
+  display: inline-flex;
+  width: auto;
+  gap: 5px;
+  padding: 0 5px;
+  font-size: 0.82rem;
+}
+.fabric-comparison {
+  grid-template-columns: 1fr;
+}
+.fabric-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+}
+.fabric-pair figure {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.fabric-pair figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: absolute;
+  bottom: 4px;
+  font-size: 0.85rem;
+  color: var(--brand-ink);
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-rule);
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+.fabric-pair figcaption span {
+  display: inline-flex;
+}
+.fabric-pair figcaption i {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border: 1px solid #0002;
+}
+@media (max-width: 700px) {
+  .workspace-panes .fabric-switch {
+    display: none;
+  }
+  .fabric-pair {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .fabric-pair figcaption {
+    bottom: 0;
+    font-size: 0.74rem;
+  }
+}
+@media (max-width: 950px) {
+  .fabric-stage-swatch {
+    padding: 20px 15px;
+    column-gap: 6px;
+  }
+}
+@media (max-width: 620px) {
+  .fabric-heading {
+    padding: 9px 12px;
+    min-height: 54px;
+  }
+  .fabric-heading h2 {
+    font-size: 1.28rem;
+  }
+  .fabric-switch button {
+    padding: 4px 7px;
+  }
+  .fabric-stage-swatch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 14px 12px;
+    gap: 4px;
+    min-height: 220px;
+    max-height: 330px;
+  }
+  .fabric-stage-swatch .fabric-surface {
+    flex: 1;
+  }
+  .fabric-specimen {
+    width: auto;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    align-self: flex-end;
+    transform: none;
+  }
+  .fabric-specimen-image {
+    width: 37px;
+    height: 37px;
+  }
+  .fabric-specimen > span:last-child {
+    font-size: 0.8rem;
+    gap: 7px;
+    padding-inline: 6px;
+  }
+  .fabric-footer {
+    flex-wrap: wrap;
+    padding: 5px 9px;
+  }
+  .fabric-tools {
+    margin-left: auto;
+  }
+}
+@media (max-width: 700px) {
+  .garment-headings > div {
+    flex-wrap: wrap;
+    padding: 5px 8px;
+    gap: 3px 6px;
+  }
+  .garment-headings h3 {
+    width: 100%;
+  }
+  .fabric-stage-sweater {
+    height: clamp(158px, 50vw, 318px);
+  }
+  .sample-caption {
+    padding: 6px 9px;
+    font-size: 0.75rem;
+  }
+  .garment-construction {
+    padding: 7px 9px;
+    gap: 5px 10px;
+  }
+  .garment-location,
+  .garment-echo {
+    gap: 5px;
+    font-size: 0.79rem;
+  }
+  .garment-select select {
+    min-height: 32px;
+    padding-left: 7px;
+    padding-right: 22px;
+  }
+  .garment-repeat figcaption {
+    display: grid;
+    gap: 2px;
+    justify-content: start;
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+  .garment-reference-tabs button {
+    padding-inline: 4px;
+  }
+  .sample-views {
+    bottom: 4px;
+    left: 4px;
+  }
+  .garment-placement {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .studio-shell .workspace-panes .fabric-original .fabric-stage-sweater {
+    height: clamp(223px, 66vw, 315px);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .fabric-original .garment-repeat {
+    display: contents;
+  }
+  .fabric-original .garment-repeat-fabric {
+    border-left: 1px solid var(--brand-rule);
+    background: var(--brand-canvas);
+  }
+  .fabric-original .garment-repeat figcaption {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3px 8px;
+    padding: 6px 8px;
+  }
+}
+.garment-placement p {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  color: var(--brand-muted);
+}
+@media (pointer: coarse) {
+  .fabric-tools button,
+  .garment-sides button,
+  .garment-select select {
+    min-height: 36px;
+  }
+  .garment-enlarge,
+  .sample-enlarge {
+    width: 34px;
+    height: 34px;
+    bottom: 4px;
+    right: 4px;
+  }
+  .sample-views button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 420px) {
+  .fabric-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 6px;
+    padding: 5px 10px;
+  }
+  .fabric-footer .fabric-tools {
+    display: contents;
+  }
+  .fabric-view-tools {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+  .fabric-view-tools button {
+    min-width: 36px;
+  }
+}

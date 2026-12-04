@@ -1,0 +1,37 @@
+---
+import SiteHeader from '../components/SiteHeader';
+import Workroom from '../layouts/Workroom.astro';
+---
+<Workroom title="Page not found — Purlmere" description="Find your way back to the Purlmere pattern book or knitting studio.">
+  <a class="skip-link" href="#missing-page">Skip to content</a>
+  <SiteHeader client:load />
+  <main id="missing-page">
+    <p class="error-code">404</p>
+    <h1>Page not found</h1>
+    <p>Check the address, or find your design in the pattern book.</p>
+    <a class="return-link" href="/swatch/?panel=library">Open pattern book</a>
+  </main>
+</Workroom>
+
+<style>
+  main {
+    max-width: 1472px;
+    margin-inline: auto;
+    padding: clamp(56px, 11vh, 140px) var(--pm-gutter);
+  }
+  .error-code { color: var(--brand-muted); font-size: .9375rem; }
+  h1 {
+    margin: .55rem 0 1rem;
+    color: var(--brand-wine);
+    font: 400 clamp(3.4rem, 8vw, 7rem)/.98 Spectral, Georgia, serif;
+    letter-spacing: -.065em;
+  }
+  .return-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: .75rem;
+    color: var(--brand-red);
+    text-underline-offset: .24em;
+  }
+</style>

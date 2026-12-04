@@ -1,0 +1,27 @@
+/* Interface colors. Stitch charts, yarn shade data and garment renderers own their colors. */
+:root {
+  --brand-wine: #59131d;
+  --brand-red: #861f2c;
+  --brand-red-hover: #691623;
+  --brand-tint: #f6e8e9;
+  --brand-paper: #faf8f5;
+  --brand-surface: #fffdfa;
+  --brand-ink: #251d1e;
+  --brand-muted: #63595a;
+  --brand-rule: #d9d1ce;
+  --brand-control: #897e7d;
+  --brand-gold: #d9b583;
+  --brand-canvas: #edeae6;
+  --brand-focus: #a02d3c;
+
+  --paper: var(--brand-paper);
+  --surface: var(--brand-surface);
+  --ink: var(--brand-ink);
+  --muted: var(--brand-muted);
+  --line: var(--brand-rule);
+  --lake: var(--brand-red);
+  --heather: var(--brand-red);
+  --garnet: var(--brand-red);
+  --soft: var(--brand-tint);
+  accent-color: var(--brand-red);
+}
